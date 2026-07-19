@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.alfred.large-file-mover</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/alfrednutile/Apps/large-file-mover/move-large-files.sh</string>
+    <string>--go</string>
+  </array>
+
+  <!-- Run every day at 12:00 noon. If the Mac is asleep/off at that time,
+       macOS runs it at the next wake. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>12</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+
+  <!-- Do not run the moment it's loaded; wait for the scheduled time. -->
+  <key>RunAtLoad</key>
+  <false/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/alfrednutile/Library/Logs/large-file-mover.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/alfrednutile/Library/Logs/large-file-mover.log</string>
+</dict>
+</plist>

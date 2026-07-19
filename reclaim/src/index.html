@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reclaim</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="titlebar" data-tauri-drag-region>
+      <span class="titlebar-title">RECLAIM &nbsp;·&nbsp; LARGE FILE MOVER</span>
+      <span class="titlebar-status" id="tb-status">
+        <span class="dot" id="tb-dot"></span>
+        <span id="tb-status-text">connecting…</span>
+      </span>
+    </div>
+
+    <main class="grid">
+      <!-- LEFT COLUMN -->
+      <section class="col-left">
+        <!-- Space freed hero -->
+        <div class="card hero">
+          <div class="card-eyebrow">RECLAIMED TO DATE</div>
+          <div class="hero-row">
+            <div class="hero-number" id="freed-gb">—</div>
+            <div class="hero-unit">GB</div>
+          </div>
+          <div class="hero-sub">
+            <span id="freed-files">—</span> files offloaded to ExternalDrive
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="card actions">
+          <div class="card-eyebrow">RUN</div>
+          <div class="btn-row">
+            <button id="btn-dry" class="btn btn-ghost">
+              <span class="btn-title">Dry Run</span>
+              <span class="btn-sub">preview only</span>
+            </button>
+            <button id="btn-go" class="btn btn-primary">
+              <span class="btn-title">Move Now</span>
+              <span class="btn-sub">offload + leave symlinks</span>
+            </button>
+          </div>
+          <button id="btn-relink" class="btn btn-wide">
+            <span class="btn-title">Re-link offloaded files</span>
+            <span class="btn-sub">restore symlinks so old paths keep working</span>
+          </button>
+        </div>
+
+        <!-- Live log -->
+        <div class="card log-card">
+          <div class="card-head">
+            <div class="card-eyebrow">ACTIVITY</div>
+            <span class="run-badge" id="run-badge">idle</span>
+          </div>
+          <pre class="log" id="log"><span class="log-hint">Run a dry run or move to see live output…</span></pre>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <section class="col-right">
+        <!-- Internal disk -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-eyebrow">INTERNAL DISK</div>
+            <span class="pct" id="disk-pct">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-big" id="disk-used">—</span>
+            <span class="stat-slash">/ <span id="disk-total">—</span> GB</span>
+          </div>
+          <div class="segbar" id="disk-bar"></div>
+          <div class="stat-foot">
+            <span id="disk-used-lbl">—</span>
+            <span id="disk-free-lbl">—</span>
+          </div>
+        </div>
+
+        <!-- ExternalDrive -->
+        <div class="card">
+          <div class="card-eyebrow">EXTERNALDRIVE</div>
+          <div class="kv">
+            <span class="kv-label">Connection</span>
+            <span class="kv-val" id="drive-state">
+              <span class="dot" id="drive-dot"></span><span id="drive-state-text">—</span>
+            </span>
+          </div>
+          <div class="kv">
+            <span class="kv-label">Free on drive</span>
+            <span class="kv-val" id="drive-free">—</span>
+          </div>
+        </div>
+
+        <!-- Schedule -->
+        <div class="card">
+          <div class="card-eyebrow">DAILY SCHEDULE</div>
+          <div class="kv">
+            <span class="kv-label">Automation</span>
+            <span class="kv-val" id="sched-state">
+              <span class="dot" id="sched-dot"></span><span id="sched-state-text">—</span>
+            </span>
+          </div>
+          <div class="kv">
+            <span class="kv-label">Runs</span>
+            <span class="kv-val">every day · 12:00 noon</span>
+          </div>
+        </div>
+
+        <!-- Recent moves -->
+        <div class="card moves-card">
+          <div class="card-eyebrow">RECENT MOVES</div>
+          <div class="moves" id="moves">
+            <div class="moves-empty">No moves logged yet.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>

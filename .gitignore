@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+reclaim/node_modules/
+
+# Rust / Tauri build artifacts (large; app is shipped via GitHub Releases)
+reclaim/src-tauri/target/
+target/
+
+# Bundled apps / installers (shipped via Releases, not committed)
+*.app/
+*.dmg
+
+# macOS
+.DS_Store
+
+# Logs / scratch
+*.log
