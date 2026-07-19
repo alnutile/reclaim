@@ -1,4 +1,12 @@
-# Large File Mover
+<div align="center">
+  <img src="reclaim/src-tauri/icons/icon.png" alt="Reclaim" width="128" />
+  <h1>Reclaim &nbsp;·&nbsp; Large File Mover</h1>
+  <p><em>Move large files off your Mac to an external drive — safely, on a schedule,<br/>with symlinks so everything just keeps working.</em></p>
+</div>
+
+<!-- Prefer a screenshot hero? Save your window shot to reclaim/docs/screenshot.png
+     and drop this line right under the </div> above:
+     <p align="center"><img src="reclaim/docs/screenshot.png" alt="Reclaim dashboard" width="820" /></p> -->
 
 Moves large files (videos by default) off your Mac's internal disk onto
 **ExternalDrive**, preserving folder structure and **never touching cloud files**
@@ -16,6 +24,20 @@ Two parts:
 > Paths in the script and app are hard-coded to this Mac (username, drive name).
 > Edit the `CONFIG` block in the script and the constants at the top of
 > [`reclaim/src-tauri/src/lib.rs`](reclaim/src-tauri/src/lib.rs) for your own setup.
+
+## Download the app
+
+Grab **Reclaim_0.1.0_aarch64.dmg** from the [Releases](../../releases) page
+(Apple Silicon), open it, and drag Reclaim to Applications.
+
+> **Heads up — the app is unsigned.** On first launch macOS will say it "cannot be
+> opened because Apple cannot check it for malicious software." That's expected:
+> right-click the app → **Open** → **Open** once, and it runs normally from then on.
+> (Or run `xattr -dr com.apple.quarantine /Applications/Reclaim.app`.)
+>
+> Removing that warning entirely requires code-signing + notarization through a paid
+> Apple Developer account ($99/yr). **Without that, the right-click-Open step is the
+> most we can do for now** — it's a one-time thing per machine.
 
 ## Usage
 
